@@ -33,17 +33,10 @@ require cloud acceptance testing. A health check establishes loading, not execut
    and redistribution rights are separate project decisions.
 3. Distribute the small Space package, whose files belong at the root of a Gradio
    Space. It contains neither weights nor secrets.
-4. Register a public OAuth application without a client secret in HF Settings →
-   Applications. Enable openid, profile and read-repos. This requests access to
-   personal private repositories to reach a private Space; no write, management or
-   billing permissions are requested.
-5. Register the exact website callback, for example
-   https://aphrosa.github.io/homeos-hf-self-deploy/index.html .
-   This is a proposed separate location, not an existing deployment.
-6. Put only its public client ID in website/config.js. Never put tokens or secrets
-   there. Publish the contents of website/ at a separate GitHub Pages location.
-   Do not overwrite the current demonstration or publish the full runtime archive.
-7. Complete cloud acceptance tests below before sending the URL to reviewers.
+4. The separate static site is published at https://aphrosa.github.io/homeos-hf-self-deploy/ . Existing sites remain unchanged.
+5. The site uses HF-supported public OAuth metadata (CIMD) and PKCE, with no client secret. The metadata is oauth-client.json under the site root. Requested scopes are openid profile read-repos, needed for personal private Spaces; no write, management or billing scopes are requested.
+6. If publishing under a different URL, update client_id, client_uri and redirect_uris in public/oauth-client.json, and oauthClientId in public/config.js. Rebuild and publish. The callback must exactly match the complete index.html URL.
+7. Publish only website/ contents, never the runtime archive or credentials. The site includes the small Space download package. Website publication does not prove ZeroGPU execution; finish the cloud acceptance tests before reviewer use.
 
 The publisher does not need to host ZeroGPU. Each reviewer must be eligible to
 create their own ZeroGPU Space. Official free-account rules checked on 2026-12-07

@@ -23,13 +23,11 @@
 2. 上传现有 homeos-runtime.zip（见 model-repository/README.md）。记录仓库 ID、完整 40 位提交 ID 和 SHA256。不要上传 .env、令牌、个人报告或数据库。
 3. 安排合法的模型访问：审稿人把已获授权的归档上传到自己的私有模型仓库，或获得对原仓库的读取权限。每人用自己的最小权限只读 token；不要共享作者 token。权重公开与再分发许可由项目负责人另行决定。
 4. 部署包 space/ 内的文件必须位于审稿人 Space 的仓库根目录。发布者可以分发小型 Space ZIP；这个 ZIP 不含权重或密钥。
-5. 在 HF Settings → Applications 创建公共 OAuth 应用，选择**不使用 client secret**，授权范围 openid profile read-repos。仓库读取范围用于访问个人私有 Space，会申请个人仓库读取权限；不申请写入、管理或账单权限。
-6. 注册网页的准确回调地址，例如独立发布目录：
-   https://aphrosa.github.io/homeos-hf-self-deploy/index.html
-   这是规划地址，不是已上线地址。实际地址必须与浏览器页面目录一致。
-7. 将公共 client ID 写入 website/config.js 的 oauthClientId。绝不写 client secret、HF token 或 DeepSeek key。spaceId 可留空。
-8. 将 website/ 的**内容**作为单独的静态站点部署到 GitHub Pages。不要上传整个本包、模型归档或后端运行目录，也不要覆盖当前演示站。
-9. 完成下面的云端验收后，再把新入口交给审稿人。
+5. 独立静态网页已发布：https://aphrosa.github.io/homeos-hf-self-deploy/ 。旧网站未替换。
+6. 本站使用 HF 官方支持的公共 OAuth 元数据（CIMD）与 PKCE，不需要 client secret。公开元数据地址是站点下的 oauth-client.json；请求范围仅 openid profile read-repos，用于读取个人私有 Space，不申请写入、管理或账单权限。
+7. 如果复制网站到其他域名或目录，必须同时修改 public/oauth-client.json 中的 client_id、client_uri、redirect_uris，以及 public/config.js 中的 oauthClientId，再重新构建发布。回调地址必须精确匹配 index.html 的完整网址。
+8. 只发布 website/ 的内容，不要上传整个运行包、模型归档或任何密钥。Space 部署包由网页内链接下载。
+9. 网页上线不代表真实 ZeroGPU 已通过验证。完成下方云端验收后，再把入口交给审稿人。
 
 无需作者账号自己托管 ZeroGPU；但每位审稿人的账号需要能够创建这种硬件的 Space。
 截至 2026-12-07，官方列出的免费个人账号资格包括已验证邮箱、注册超过 30 天及账号状态良好；以创建页面为准。复制 Space 也不会绕过资格要求。
