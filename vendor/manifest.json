@@ -1,0 +1,12 @@
+[
+  {
+    "file": "gradio-client.js",
+    "source": "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js",
+    "sha256": "e86d42735d752e13a33268039506e277bbb6a172e33fab6ae798db7205f93188"
+  },
+  {
+    "file": "gradio-client-LICENSE.txt",
+    "source": "https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+]

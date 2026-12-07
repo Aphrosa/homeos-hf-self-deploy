@@ -1,0 +1,16 @@
+{
+  "client_id": "https://aphrosa.github.io/homeos-hf-self-deploy/oauth-client.json",
+  "client_name": "HOMEOS personal Space demo",
+  "client_uri": "https://aphrosa.github.io/homeos-hf-self-deploy/",
+  "redirect_uris": [
+    "https://aphrosa.github.io/homeos-hf-self-deploy/index.html"
+  ],
+  "token_endpoint_auth_method": "none",
+  "grant_types": [
+    "authorization_code"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "scope": "openid profile read-repos"
+}
