@@ -118,6 +118,7 @@ The download token is separate from website sign-in. Public defaults do not use 
 
 | Symptom | Check |
 |---|---|
+| Build reports conflicting spaces versions | Use the current requirements.txt; do not add spaces==0.53.0 because the builder supplies its compatible version |
 | Model download 401 / 403 / 404 | Network, revision and stale overrides. Public defaults need no token; private copies need read permission |
 | Missing configuration | Upload the current bootstrap.py; remove incomplete HOMEOS_RUNTIME_* overrides |
 | Checksum mismatch | Exact expected archive/SHA256; do not bypass verification |
