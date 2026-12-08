@@ -1,8 +1,8 @@
 # HOMEOS in your own Hugging Face Space
 
-[HOMEOS website](https://aphrosa.github.io/homeos-hf-self-deploy/) · [Download Space package](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [Download model runtime (3.36 GB)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [中文](README.zh-CN.md)
+[HOMEOS website](https://aphrosa.github.io/homeos-hf-self-deploy/) · [Download Space package](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [Download model runtime (3.36 GB)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [中文指南](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.zh-CN.md)
 
-This guide is for reviewers deploying their own computing Space. After setup, sign in to the HOMEOS website and connect your Space.
+After setup, sign in to the HOMEOS website and connect your Space.
 
 **Validation status:** model upload/SHA256, website hosting, website HF sign-in and local CPU comparison have been verified. A real ZeroGPU build/run, private-Space browser access and caller quota attribution still need testing on an eligible account. A model download is not proof of GPU execution.
 
@@ -18,8 +18,6 @@ Both links appear together on the website. Hugging Face hosts the model; GitHub 
 The model repository stores files; your Space performs computation. Website sign-in does not create a Space.
 
 You need an HF account eligible to select ZeroGPU, plus network access to GitHub, HF and model downloads.
-As of 2026-12-07, free personal hosting requires verified email, an account older than 30 days and good standing; check your actual hardware options.
-Do not select paid GPU hardware to bypass eligibility. This package enforces CUDA and has no CPU inference fallback.
 
 ## 2. Create your computing Space
 
@@ -33,12 +31,11 @@ Open [Create Space](https://huggingface.co/new-space):
 | Hardware | ZeroGPU |
 | Visibility | Private |
 
-For example, a Space created as hanyaning/homeos uses **hanyaning/homeos** as the website's Your Space ID.
-Do not enter an email or the model repository sustechomeos/homeos-runtime.
+For example, the account sustech creates a computing Space named **sustech/homeos**. This is the website's Your Space ID.
 
 ## 3. Upload the app and wait for model loading
 
-1. Download and unzip the latest HOMEOS_HF_Space.zip.
+1. Download and unzip HOMEOS_HF_Space.zip.
 2. Open your Space's **Files → Add file / Upload files** page.
 3. Upload these eight files directly at the repository root, preserving the package README.md metadata, and commit:
 
@@ -57,10 +54,6 @@ Do not upload only the ZIP or wrap the files inside an extra folder. **Do not up
 At startup the app automatically downloads the pinned public model, verifies archive/member hashes and loads it.
 The first download takes time. Check build/runtime logs if it fails.
 
-**Updating an older installation:** download the new package and replace all eight files.
-Remove old HOMEOS_RUNTIME_REPO, HOMEOS_RUNTIME_REVISION, HOMEOS_RUNTIME_SHA256 and HOMEOS_RUNTIME_READ_TOKEN overrides to use the public defaults.
-Keep your own DEEPSEEK_API_KEY.
-
 ## 4. Test real inference, then optionally enable report extraction
 
 No Variables or Secrets are required for the default model test.
@@ -73,7 +66,7 @@ Once the Space is running, keep this request in its App and click **Run fictiona
 
 Wait for type result and confirm result.model_output.execution.device is cuda.
 A health response or progress event alone is not proof of actual inference.
-The test uses 45 fictional measurements mapped to 53 model fields, computes 37 spaces and displays 35 in the full website.
+The test uses 45 fictional measurements, computes 37 spaces and displays 35 in the full website.
 It does not call DeepSeek and does not represent a real person.
 
 For report extraction, add your own **DEEPSEEK_API_KEY** under **Settings → Variables and secrets → New secret**.
@@ -84,7 +77,7 @@ The report-based synthetic example and report extraction need this key and may i
 
 1. Open the [HOMEOS website](https://aphrosa.github.io/homeos-hf-self-deploy/).
 2. Select Sign in with Hugging Face, using the personal account owning the Space, and review the authorization.
-3. Enter your computing Space ID, for example hanyaning/homeos.
+3. Enter your computing Space ID, for example sustech/homeos.
 4. Select Connect my Space, then **Run model check (no DeepSeek)** to check the browser/results path.
 5. Test extraction using fictional text or CSV/TXT files after configuring your own key.
 6. Download any results you want to keep. Refresh requires sign-in/reconnection; leaving loses page inputs/results.
@@ -113,21 +106,6 @@ Only if using your own model repository copy, upload the unchanged ZIP at that m
 - Private copies only: Secret HOMEOS_RUNTIME_READ_TOKEN, restricted to read access on that repository.
 
 The download token is separate from website sign-in. Public defaults do not use ambient cached HF credentials.
-
-## Troubleshooting
-
-| Symptom | Check |
-|---|---|
-| Build reports conflicting spaces versions | Use the current requirements.txt; do not add spaces==0.53.0 because the builder supplies its compatible version |
-| Model download 401 / 403 / 404 | Network, revision and stale overrides. Public defaults need no token; private copies need read permission |
-| Missing configuration | Upload the current bootstrap.py; remove incomplete HOMEOS_RUNTIME_* overrides |
-| Checksum mismatch | Exact expected archive/SHA256; do not bypass verification |
-| Missing app.py or dependencies | All eight extracted app files must be at the Space root |
-| Signed in but cannot connect | Own Space ID; first check the Space's native fixed test |
-| CUDA / quota / queue errors | ZeroGPU hardware, account quota, status and queue |
-| Fixed test works but reports fail | Your DeepSeek Secret, API service and balance |
-
-Report the failed step, sanitized error text, status and time. Do not send tokens, keys, personal reports or unreviewed full logs.
 
 ## Data handling and validation limits
 
