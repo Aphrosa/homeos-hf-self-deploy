@@ -43,7 +43,7 @@ The public Space application code does not include the weights or grant access t
 
 ## For service maintainers
 
-The shared Space uses the `HOMEOS_RUNTIME_READ_TOKEN` Secret for model loading. Use a fine-grained token restricted to read access on `sustechomeos/homeos-runtime`. Never place it in a normal Variable, the website, source code or user requests. It is separate from visitor HF identity and from each visitor's DeepSeek API key.
+The shared Space uses the `HOMEOS_MODEL_READ_TOKEN` Secret for model loading. Use a fine-grained token restricted to read access on `hanyaning/homeos-runtime`. Never place it in a normal Variable, the website, source code or user requests. It is separate from visitor HF identity and from each visitor's DeepSeek API key.
 
 The model checkpoint is unchanged. The service validates its pinned archive and member checksums before loading. No public weight-download endpoint is provided by the application.
 

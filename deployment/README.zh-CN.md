@@ -43,7 +43,7 @@
 
 ## 服务维护者
 
-共享 Space 通过 `HOMEOS_RUNTIME_READ_TOKEN` 密文变量加载模型。应使用仅能读取 `sustechomeos/homeos-runtime` 的 Fine-grained Token。不要放入普通 Variable、网页、源代码或用户请求。它与访客 HF 身份、访客个人 DeepSeek API Key 分别管理。
+共享 Space 通过 `HOMEOS_MODEL_READ_TOKEN` 密文变量加载模型。应使用仅能读取 `hanyaning/homeos-runtime` 的 Fine-grained Token。不要放入普通 Variable、网页、源代码或用户请求。它与访客 HF 身份、访客个人 DeepSeek API Key 分别管理。
 
 模型检查点保持不变，服务加载前校验固定版本模型包及包内文件的哈希。应用不提供公开权重下载接口。
 
