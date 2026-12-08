@@ -1,49 +1,55 @@
-# HOMEOS in your own Hugging Face Space
+# 稳康·HOMEOS — connection and deployment guide
 
-[HOMEOS website](https://aphrosa.github.io/homeos-hf-self-deploy/) · [Deploy to my Hugging Face](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true) · [Download Space package](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [Download model runtime (3.36 GB)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [中文指南](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.zh-CN.md)
+[Open HOMEOS](https://aphrosa.github.io/homeos-hf-self-deploy/) · [中文指南](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.zh-CN.md)
 
-After setup, sign in to the HOMEOS website and connect your Space.
+## 1. Connect to the shared model
 
-**Validation status:** the public template has been built and tested on ZeroGPU with the real HOMEOS model and 45 fictional measurements. Model-file checks, website hosting and HF sign-in have also been verified. Test your own Space after deployment; quota attribution and access on each target network need separate verification.
+The website presets `hanyaning/homeos-template`. No deployment, application download or weight download is needed for shared use.
 
-## 1. Deploy the template to your account
+1. Select **Sign in with Hugging Face** and review the authorization. After returning, the website connects automatically.
+2. Alternatively, expand **Or use a personal HF Token**, enter a dedicated token with the minimum required read access, and select **Connect with Token**. Create tokens in [HF settings](https://huggingface.co/settings/tokens).
+3. Wait for the model-ready status. Authenticated API requests use the caller's HF GPU quota and queue priority. This is a shared service, not a private computing environment.
+4. Select **Run model check (no DeepSeek)**. This runs 45 fictional measurements through the trained HOMEOS model without a DeepSeek key or call.
 
-Select **Deploy to my Hugging Face** on the HOMEOS website, or open the
-[HOMEOS template duplication page](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true).
+ZeroGPU allocation, queues, startup delays and quotas still apply. A model-ready health check is not proof that an inference has finished.
 
-Sign in to your own Hugging Face account. On **Duplicate Space**, confirm:
+## 2. Enter your own DeepSeek API Key
 
-| Setting | Selection |
-|---|---|
-| Owner | Your HF account |
-| Space name | homeos, or a name you choose |
-| Visibility | Private |
-| Hardware | ZeroGPU |
+Enter your key in the website's separate **Your DeepSeek API Key** field. You can create or manage it on the [DeepSeek platform](https://platform.deepseek.com/api_keys).
 
-Select **Duplicate Space**. Hugging Face copies the application and builds it automatically.
-**You do not need to download, unzip or upload application files.**
-Your account must be eligible to host ZeroGPU; duplicating does not change that eligibility.
+The key is required for **Try a synthetic example** and report analysis. Charges use your own DeepSeek balance. The shared service does not use the operator's key, and this version does not read a shared `DEEPSEEK_API_KEY` Space secret.
+
+The key stays in current-page memory and is sent over HTTPS to the selected Space only when report analysis starts. The request's parser process uses it with the official DeepSeek API. HOMEOS does not save it to browser storage, Space settings, files or result downloads. Gradio queues and providers may temporarily retain requests according to their policies; this is not an end-to-end zero-retention guarantee.
+
+Do not enter credentials in the report box or send them in chat. **Clear DeepSeek key** clears that field; **Sign out & clear keys** clears both credentials. Refreshing or leaving the page requires reconnecting and entering the key again.
+
+## 3. Analyse fictional reports first
+
+- **Try a synthetic example**: sends the supplied fictional report through DeepSeek extraction and HOMEOS inference.
+- **Run model check (no DeepSeek)**: runs fixed fictional numerical inputs directly through HOMEOS.
+- CSV/TXT downloads are fictional examples; downloading alone does not call either model.
+
+Submit one person's measurements at a time, including names of measurements, values, units and relevant conditions. Remove identifying information and filenames yourself. Supported inputs: text, images, PDF, DOCX, TXT and CSV; up to 6 files, 3 MiB in total and 12 PDF pages.
+
+Check the input mapping against the source. Missing and inapplicable fields remain excluded. Download any results you want to keep before leaving. This is a research demonstration, not a clinical diagnosis.
+
+Each Space runs one analysis at a time and allows 12 report requests per process per hour shared across visitors. Your own API key does not remove these capacity limits.
+
+## 4. Optional: deploy your own Space
+
+Expand **Optional: deploy your own Space and download files** and select **Deploy to my Hugging Face**. In the duplication form, choose your own account, a Space name, **Private** visibility and **ZeroGPU** hardware, then select **Duplicate Space**. Your account must be eligible to host ZeroGPU.
+
+Hugging Face copies the program and builds the app. Startup automatically downloads the pinned public model archive (approximately 3.36 GB), verifies it and loads the weights. No model-download token or manual weight upload is required. Use **Logs** to check progress.
 
 For example, the account sustech creates a computing Space named **sustech/homeos**. This is the website's Your Space ID.
 
-## 2. Wait for the model to download and start
+After startup, return to HOMEOS, sign in with the account owning the Space, enter its ID (for example **sustech/homeos**) and select **Connect model**. Enter your DeepSeek key in the website's dedicated field. The website accepts the preset trusted shared Space or a Space belonging to the signed-in personal account.
 
-Open your new Space's **App** and wait for the build and first startup. The application
-fetches the pinned public `homeos-runtime.zip`, verifies the files and loads the model.
-The initial download is approximately 3.36 GB and can take time. Use **Logs** to view
-build and startup progress.
+For manual deployment:
 
-**No separate model repository, manual weight upload or model-download token is needed.**
-The model repository supplies files; your Space computes results. Secret values are
-not copied from the template. Report extraction uses your own DeepSeek key.
-
-## 3. Manual deployment (alternative)
-
-If you prefer manual upload, expand **Manual deployment and model download** on the website:
-
-1. Download and unzip HOMEOS_HF_Space.zip.
+1. Download and unzip HOMEOS_HF_Space.zip from the website's deployment section.
 2. Create a **Gradio / Blank, ZeroGPU, Private** Space.
-3. Under **Files → Add file / Upload files**, upload these eight files at the repository root and commit:
+3. Under **Files → Add file → Upload files**, upload all eight files at the repository root and commit:
 
 ~~~text
 README.md
@@ -56,42 +62,19 @@ requirements.txt
 packages.txt
 ~~~
 
-Keep the package README.md configuration. Do not upload only the ZIP or add an outer folder.
-The model still downloads automatically. The separate model ZIP link is only for an optional local copy.
+Keep the package's README.md configuration. Upload the extracted files, not only the ZIP or an outer folder.
 
-## 4. Test real inference, then optionally enable report extraction
-
-No Variables or Secrets are required for the default model test.
-
-Once the Space is running, keep this request in its App and click **Run fictional model test**:
+In the Space App, **Run fictional model test** uses:
 
 ~~~json
 {"mode":"fixture","fixture":"forty_five_measurements"}
 ~~~
 
-Wait for type result and confirm result.model_output.execution.device is cuda.
-A health response or progress event alone is not proof of actual inference.
-The test uses 45 fictional measurements, computes 37 spaces and displays 35 in the full website.
-It does not call DeepSeek and does not represent a real person.
+Wait for `type: result` and confirm `result.model_output.execution.device` is `cuda`. The test computes 37 model spaces, of which 35 appear in the full website. Measurements and outputs do not describe a real person.
 
-For report extraction, add your own **DEEPSEEK_API_KEY** under **Settings → Variables and secrets → New secret**.
-Do not put it in an ordinary Variable, code, the website input or chat.
-The report-based synthetic example and report extraction need this key and may incur API charges; the fixed model check does not.
+## 5. Model files and configuration
 
-## 5. Connect the full website
-
-1. Open the [HOMEOS website](https://aphrosa.github.io/homeos-hf-self-deploy/).
-2. Select Sign in with Hugging Face, using the personal account owning the Space, and review the authorization.
-3. Enter your computing Space ID, for example sustech/homeos.
-4. Select Connect my Space, then **Run model check (no DeepSeek)** to check the browser/results path.
-5. Test extraction using fictional text or CSV/TXT files after configuring your own key.
-6. Download any results you want to keep. Refresh requires sign-in/reconnection; leaving loses page inputs/results.
-
-This version connects only a Space owned by the signed-in personal account. To switch accounts, sign out of the website, switch HF accounts, then sign in again.
-
-## 6. Model file and advanced configuration
-
-[Download homeos-runtime.zip directly](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true). These defaults are already built into the application:
+[Download homeos-runtime.zip (optional local copy)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true).
 
 ~~~text
 Repository: sustechomeos/homeos-runtime
@@ -101,33 +84,12 @@ Bytes: 3361751063
 SHA256: 337978106a6dadf7608ae27d4283c3a9d73a7cb7f41d72377674683976adfe44
 ~~~
 
-For a manual copy, verify with PowerShell Get-FileHash -Algorithm SHA256 .\homeos-runtime.zip,
-or Linux sha256sum homeos-runtime.zip.
-
-Only if using your own model repository copy, upload the unchanged ZIP at that model repository root and configure:
-- Variable HOMEOS_RUNTIME_REPO: your model repository ID.
-- Variable HOMEOS_RUNTIME_REVISION: the full 40-character upload commit, not main.
-- Variable HOMEOS_RUNTIME_SHA256: the full archive SHA256 above.
-- Private copies only: Secret HOMEOS_RUNTIME_READ_TOKEN, restricted to read access on that repository.
-
-The download token is separate from website sign-in. Public defaults do not use ambient cached HF credentials.
-
-## Data handling and validation limits
-
-The app has no report database or file history; mapping and inference use memory. Browser sessionStorage holds the Space ID and temporary login validation state;
-access tokens stay in page memory. HF/Gradio and other providers may retain temporary requests or logs. Report extraction sends content to DeepSeek.
-This is not an end-to-end zero-retention guarantee. Prefer fictional data for evaluation.
-
-The public template passed a real ZeroGPU synthetic inference test on 2026-12-08. This does not establish private-Space browser access, quota attribution, queue/restart behavior or availability on every domestic/overseas network.
-One successful run does not imply unlimited quota or no sleep.
+For a different model repository, configure `HOMEOS_RUNTIME_REPO`, `HOMEOS_RUNTIME_REVISION` (full fixed commit) and `HOMEOS_RUNTIME_SHA256`. For private copies only, use a restricted read-only `HOMEOS_RUNTIME_READ_TOKEN` Secret. This download credential is separate from visitor identity and report-parsing credentials.
 
 ## Website maintainers
 
-Reviewers need neither a new OAuth app nor GitHub changes. The site uses HF public OAuth metadata (CIMD) and PKCE.
-When copying it to another URL, update public/oauth-client.json client_id, client_uri and redirect_uris, plus public/config.js oauthClientId, then rebuild.
-Never put secrets in frontend files.
+The site uses public HF OAuth metadata (CIMD) and PKCE. When moving the website, update `public/oauth-client.json` and `public/config.js`, then rebuild. Never put credentials in frontend files. Only configure a shared Space whose operator and code you trust.
 
-Source rebuild uses Node.js 22. In reviewer run pnpm install --frozen-lockfile, pnpm run typecheck, pnpm run build and pnpm test.
-Python boundary tests: python -B -m unittest discover -s tests -p 'test_*.py'.
+Rebuild under Node.js 22: in reviewer, run `pnpm install --frozen-lockfile`, `pnpm run typecheck`, `pnpm test` and `pnpm run build`. Python checks: `python -B -m unittest discover -s tests -p 'test_*.py'`.
 
-References: [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu), [Space settings](https://huggingface.co/docs/hub/spaces-overview), [tokens](https://huggingface.co/docs/hub/security-tokens), [OAuth](https://huggingface.co/docs/hub/oauth).
+References: [Space API authentication and quota](https://huggingface.co/docs/hub/spaces-api-endpoints), [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu), [OAuth](https://huggingface.co/docs/hub/oauth).

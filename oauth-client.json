@@ -1,6 +1,6 @@
 {
   "client_id": "https://aphrosa.github.io/homeos-hf-self-deploy/oauth-client.json",
-  "client_name": "HOMEOS personal Space demo",
+  "client_name": "稳康·HOMEOS",
   "client_uri": "https://aphrosa.github.io/homeos-hf-self-deploy/",
   "redirect_uris": [
     "https://aphrosa.github.io/homeos-hf-self-deploy/index.html"

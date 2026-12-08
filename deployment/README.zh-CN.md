@@ -1,46 +1,55 @@
-# HOMEOS：在自己的 Hugging Face Space 中运行
+# 稳康·HOMEOS — 连接与部署指南
 
-[HOMEOS 网页](https://aphrosa.github.io/homeos-hf-self-deploy/) · [部署到我的 Hugging Face](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true) · [下载 Space 程序包](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [下载模型包（3.36 GB）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [English](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.en.md)
+[打开 HOMEOS](https://aphrosa.github.io/homeos-hf-self-deploy/) · [English guide](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.en.md)
 
-完成一次部署后，登录 HOMEOS 网页并连接自己的 Space 即可使用。
+## 1. 连接共享模型
 
-**验证范围：** 公开模板已在 ZeroGPU 完成构建，并使用真实 HOMEOS 模型和 45 项虚构指标通过推理测试。模型文件校验、网页发布及 HF 登录也已验证。部署后请测试自己的 Space；额度归属与各地网络访问需分别验证。
+网页已预设 `hanyaning/homeos-template`。使用共享服务无需部署 Space、下载程序或下载权重。
 
-## 1. 从模板部署到自己的账号
+1. 点击 **使用 Hugging Face 登录**，查看授权并确认，返回网页后自动连接。
+2. 也可展开 **或使用个人 HF Token**，填写具有所需最小读取权限的专用 Token，点击 **使用 Token 连接**。在 [HF 设置](https://huggingface.co/settings/tokens) 创建 Token。
+3. 等待显示模型就绪。经过身份验证的 API 请求使用调用者的 HF GPU 额度和排队优先级。这是共享服务，个人登录不等于私有计算环境。
+4. 点击 **模型测试（不调用 DeepSeek）**，用 45 项虚构数值运行训练好的 HOMEOS 模型，不需要 DeepSeek 密钥。
 
-点击 HOMEOS 网页上的 **部署到我的 Hugging Face**，或打开
-[HOMEOS 模板的复制页面](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true)。
+仍受 ZeroGPU 分配、队列、启动等待及额度影响。仅显示模型就绪不代表一次推理已完成。
 
-登录自己的 Hugging Face 账号，在 **Duplicate Space** 页面确认：
+## 2. 填写自己的 DeepSeek API Key
 
-| 项目 | 选择 |
-|---|---|
-| Owner | 自己的 HF 账号 |
-| Space name | homeos，或自己选择的名称 |
-| Visibility | Private |
-| Hardware | ZeroGPU |
+在网页独立的 **你的 DeepSeek API Key** 输入框填写密钥。可以在 [DeepSeek 平台](https://platform.deepseek.com/api_keys) 创建或管理密钥。
 
-确认后点击 **Duplicate Space**。平台会复制运行程序并自动构建，**无需下载、解压或上传文件**。
-账号仍需具备 ZeroGPU 托管资格，复制模板不会改变账号资格。
+**体验虚构示例**和报告分析需要此密钥，费用使用你自己的 DeepSeek 余额。共享服务不使用运营者的密钥，本版本也不读取共享的 `DEEPSEEK_API_KEY` Space 密文变量。
+
+密钥保留在当前页面内存，仅在开始报告分析时经 HTTPS 发送到所选 Space，由该请求的解析进程调用 DeepSeek 官方 API。HOMEOS 不把密钥保存到浏览器存储、Space 设置、文件或结果下载中。Gradio 队列及平台可能依各自政策暂时保留请求，这不等于全链路零留存。
+
+不要把凭据填进报告框或发到聊天中。**清除 DeepSeek 密钥**移除该输入值；**退出并清除密钥**清除两项凭据。刷新或离开网页后，需要重新连接并填写密钥。
+
+## 3. 先用虚构报告测试
+
+- **体验虚构示例**：将虚构报告交给 DeepSeek 提取，再调用 HOMEOS 推理。
+- **模型测试（不调用 DeepSeek）**：将固定的虚构数值直接交给 HOMEOS。
+- CSV/TXT 下载提供虚构示例，单纯下载不调用任何模型。
+
+一次提交一个人的测量信息，包括项目名、数值、单位和测量条件。请自行移除身份信息及带有身份信息的文件名。支持文字、图片、PDF、DOCX、TXT、CSV；最多 6 个文件、合计 3 MiB、12 页 PDF。
+
+对照原文核对输入映射。缺失和不适用字段保持排除。离开网页前可下载需要保留的结果。本工具用于研究演示，不用于临床诊断。
+
+每个 Space 同时处理 1 个分析，每进程每小时允许 12 次报告请求，由访客共享。使用个人密钥不会取消这些容量限制。
+
+## 4. 可选：部署自己的 Space
+
+展开 **可选：自行部署 Space 与下载文件**，点击 **部署到我的 Hugging Face**。在复制页面选择自己的账号、空间名称、**Private** 和 **ZeroGPU**，点击 **Duplicate Space**。账号需具备 ZeroGPU 托管资格。
+
+Hugging Face 自动复制程序并构建应用。启动时自动下载固定版本的公开模型包（约 3.36 GB）、校验并加载权重，不需要模型下载令牌或手动上传权重。可在 **Logs** 查看进度。
 
 例如账号 sustech 创建的计算 Space 是 **sustech/homeos**，这就是网页的 Your Space ID。
 
-## 2. 等待模型自动下载与启动
+启动后回到 HOMEOS，用拥有该 Space 的账号登录，填写 Space ID，例如 **sustech/homeos**，再点 **连接模型**。在网页专用输入框填写自己的 DeepSeek 密钥。网页接受预设可信共享 Space 或当前登录个人账号名下的 Space。
 
-打开新空间的 **App**，等待构建和首次启动完成。程序自动从公开模型仓库下载固定版本的
-`homeos-runtime.zip`，校验文件后加载模型。首次下载约 3.36 GB，需要一些时间。
-可以在 **Logs** 查看构建和运行进度。
+手动部署方式：
 
-**不用另建模型仓库、上传权重或配置模型下载令牌。** 模型仓库提供文件，你自己的 Space 负责计算。
-模板中的密钥不会随复制转移；报告解析使用你自己设置的 DeepSeek 密钥。
-
-## 3. 手动部署（备用方式）
-
-如果选择手动上传，可在网页展开 **手动部署与模型下载**：
-
-1. 下载并解压 HOMEOS_HF_Space.zip。
+1. 从网页部署选项中下载并解压 HOMEOS_HF_Space.zip。
 2. 创建 **Gradio / Blank、ZeroGPU、Private** Space。
-3. 在 **Files → Add file / Upload files** 将下面的 8 个文件上传到根目录，然后提交：
+3. 在 **Files → Add file → Upload files** 上传以下 8 个文件到仓库根目录，再提交：
 
 ~~~text
 README.md
@@ -53,79 +62,34 @@ requirements.txt
 packages.txt
 ~~~
 
-保留包内 README.md 的配置，不要只上传 ZIP 或多套一层文件夹。模型仍会自动下载。
-网页上的模型 ZIP 下载链接仅供需要本地副本时使用。
+保留程序包 README.md 的配置。上传解压后的文件，不要只上传 ZIP，也不要套一层外层文件夹。
 
-## 4. 先测试真实模型，再配置报告解析
-
-默认模型测试无需添加 Variables 或 Secrets。
-
-Space 运行后，在 App 页保留以下请求，点击 **Run fictional model test**：
+Space 的 App 中，**Run fictional model test** 使用：
 
 ~~~json
 {"mode":"fixture","fixture":"forty_five_measurements"}
 ~~~
 
-最终应返回 type 为 result，且 result.model_output.execution.device 为 cuda。
-只看到模型加载正常或进度信息不算真实推理成功。
-固定测试使用 45 项虚构指标，计算 37 个空间，完整网页展示 35 个。
-它不调用 DeepSeek，测量和结果不代表真实个人。
+等待出现 `type: result`，并核对 `result.model_output.execution.device` 为 `cuda`。该测试计算 37 个模型空间，其中 35 个在完整网页展示。测量值和输出不代表真实个人。
 
-如需报告解析，在 **Settings → Variables and secrets → New secret** 中添加自己的 **DEEPSEEK_API_KEY**。
-不要放在普通 Variable、代码、网页输入框或聊天中。
-“体验虚构示例”和报告解析需要此密钥，并可能产生 API 费用；固定模型检查不需要。
+## 5. 模型文件与配置
 
-## 5. 连接完整 HOMEOS 网页
-
-1. 打开 [HOMEOS 网页](https://aphrosa.github.io/homeos-hf-self-deploy/)。
-2. 点击 Sign in with Hugging Face，使用拥有该 Space 的同一个个人账号，检查授权后确认。
-3. 在 Your Space ID 输入自己的计算 Space，例如 sustech/homeos。
-4. 点击 Connect my Space，先用 **模型测试（不调用 DeepSeek）** 检查结果展示。
-5. 需要测试解析时，再使用虚构报告或虚构 CSV/TXT。
-6. 需要保留结果时从页面下载。刷新后需要重新登录和连接，离开会丢失本页输入和结果。
-
-本版本只连接当前个人账号名下的 Space。更换账号时，先退出网页，再到 HF 切换账号后重新登录。
-
-## 6. 模型文件与高级配置
-
-[直接下载 homeos-runtime.zip](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true)。默认配置已写入程序，无需复制：
+[下载 homeos-runtime.zip（可选本地副本）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true)。
 
 ~~~text
-仓库：sustechomeos/homeos-runtime
-固定提交：6ac5ee5b5c25e65929c2e53c1c3546bfca378cad
-文件名：homeos-runtime.zip
-字节数：3361751063
-SHA256：337978106a6dadf7608ae27d4283c3a9d73a7cb7f41d72377674683976adfe44
+Repository: sustechomeos/homeos-runtime
+Revision: 6ac5ee5b5c25e65929c2e53c1c3546bfca378cad
+Filename: homeos-runtime.zip
+Bytes: 3361751063
+SHA256: 337978106a6dadf7608ae27d4283c3a9d73a7cb7f41d72377674683976adfe44
 ~~~
 
-手动下载后，可用 PowerShell 的 Get-FileHash -Algorithm SHA256 .\homeos-runtime.zip，
-或 Linux 的 sha256sum homeos-runtime.zip 核对。
-
-只有希望使用自己的模型仓库副本时，才将原样 ZIP 上传到自己的模型仓库根目录，并在 Space 添加：
-- Variable HOMEOS_RUNTIME_REPO：自己的模型仓库 ID。
-- Variable HOMEOS_RUNTIME_REVISION：上传提交的完整 40 位 ID，不能写 main。
-- Variable HOMEOS_RUNTIME_SHA256：上述完整 SHA256。
-- 私有副本才需要 Secret HOMEOS_RUNTIME_READ_TOKEN：限定到该仓库的只读令牌。
-
-下载令牌与网页登录是不同流程。默认公开下载不使用本机缓存的 HF 令牌。
-
-## 数据处理和验证边界
-
-应用不设报告数据库或文件历史，映射与推理在内存中运行。浏览器 sessionStorage 只保存 Space 地址与短时登录校验状态，
-访问令牌保存在页面内存。HF/Gradio 等服务商可能有请求暂存和运行日志；报告解析会发送内容给 DeepSeek。
-不能宣称全链路零留存，评估请优先使用虚构数据。
-
-公开模板已于 2026-12-08 通过真实 ZeroGPU 虚构数据推理测试。这项测试不等于验证了私有 Space 的浏览器访问、额度归属、队列恢复及所有国内外网络。
-一次成功不代表无限额度或永不休眠。
+只有改用其他模型仓库时，才配置 `HOMEOS_RUNTIME_REPO`、`HOMEOS_RUNTIME_REVISION`（完整固定提交）和 `HOMEOS_RUNTIME_SHA256`。仅私有模型副本需要只读 `HOMEOS_RUNTIME_READ_TOKEN` 密文变量。模型下载凭据与访客身份、报告解析密钥相互独立。
 
 ## 网站维护者
 
-审稿人无需创建 OAuth 应用或修改 GitHub。本站采用 HF 公共 OAuth 元数据 CIMD 与 PKCE。
-复制到其他网址时，要同步 public/oauth-client.json 的 client_id、client_uri、redirect_uris，
-以及 public/config.js 的 oauthClientId，再重新构建；前端不得保存密钥。
+网页使用公开 HF OAuth 元数据（CIMD）及 PKCE。更换网址时更新 `public/oauth-client.json` 和 `public/config.js` 后重新构建。不要把凭据放入前端文件，仅配置你信任其运营者和代码的共享 Space。
 
-源码包使用 Node.js 22。在 reviewer 目录运行 pnpm install --frozen-lockfile、
-pnpm run typecheck、pnpm run build、pnpm test。
-Python 边界测试：python -B -m unittest discover -s tests -p 'test_*.py'。
+使用 Node.js 22，在 reviewer 中运行 `pnpm install --frozen-lockfile`、`pnpm run typecheck`、`pnpm test`、`pnpm run build`。Python 检查：`python -B -m unittest discover -s tests -p 'test_*.py'`。
 
-参考：[ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu)、[Space 配置](https://huggingface.co/docs/hub/spaces-overview)、[令牌权限](https://huggingface.co/docs/hub/security-tokens)、[OAuth](https://huggingface.co/docs/hub/oauth)。
+参考：[Space API 身份与额度](https://huggingface.co/docs/hub/spaces-api-endpoints)、[ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu)、[OAuth](https://huggingface.co/docs/hub/oauth)。
