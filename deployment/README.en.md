@@ -1,43 +1,49 @@
 # HOMEOS in your own Hugging Face Space
 
-[HOMEOS website](https://aphrosa.github.io/homeos-hf-self-deploy/) · [Download Space package](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [Download model runtime (3.36 GB)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [中文指南](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.zh-CN.md)
+[HOMEOS website](https://aphrosa.github.io/homeos-hf-self-deploy/) · [Deploy to my Hugging Face](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true) · [Download Space package](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [Download model runtime (3.36 GB)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [中文指南](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.zh-CN.md)
 
 After setup, sign in to the HOMEOS website and connect your Space.
 
-**Validation status:** model upload/SHA256, website hosting, website HF sign-in and local CPU comparison have been verified. A real ZeroGPU build/run, private-Space browser access and caller quota attribution still need testing on an eligible account. A model download is not proof of GPU execution.
+**Validation status:** the public template has been built and tested on ZeroGPU with the real HOMEOS model and 45 fictional measurements. Model-file checks, website hosting and HF sign-in have also been verified. Test your own Space after deployment; quota attribution and access on each target network need separate verification.
 
-## 1. What to download
+## 1. Deploy the template to your account
 
-| File | Purpose | Action |
-|---|---|---|
-| HOMEOS_HF_Space.zip | Space application | Download, unzip and upload its eight files |
-| homeos-runtime.zip, approximately 3.36 GB | Trained model, supporting runtime and fixed scoring parameters | Automatic app download; manual download is optional for a local copy |
+Select **Deploy to my Hugging Face** on the HOMEOS website, or open the
+[HOMEOS template duplication page](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true).
 
-Both links appear together on the website. Hugging Face hosts the model; GitHub hosts the small app package and website.
-**The default setup needs no personal model repository, manual model upload or download token.**
-The model repository stores files; your Space performs computation. Website sign-in does not create a Space.
-
-You need an HF account eligible to select ZeroGPU, plus network access to GitHub, HF and model downloads.
-
-## 2. Create your computing Space
-
-Open [Create Space](https://huggingface.co/new-space):
+Sign in to your own Hugging Face account. On **Duplicate Space**, confirm:
 
 | Setting | Selection |
 |---|---|
 | Owner | Your HF account |
-| Space name | homeos |
-| SDK / template | Gradio / Blank |
-| Hardware | ZeroGPU |
+| Space name | homeos, or a name you choose |
 | Visibility | Private |
+| Hardware | ZeroGPU |
+
+Select **Duplicate Space**. Hugging Face copies the application and builds it automatically.
+**You do not need to download, unzip or upload application files.**
+Your account must be eligible to host ZeroGPU; duplicating does not change that eligibility.
 
 For example, the account sustech creates a computing Space named **sustech/homeos**. This is the website's Your Space ID.
 
-## 3. Upload the app and wait for model loading
+## 2. Wait for the model to download and start
+
+Open your new Space's **App** and wait for the build and first startup. The application
+fetches the pinned public `homeos-runtime.zip`, verifies the files and loads the model.
+The initial download is approximately 3.36 GB and can take time. Use **Logs** to view
+build and startup progress.
+
+**No separate model repository, manual weight upload or model-download token is needed.**
+The model repository supplies files; your Space computes results. Secret values are
+not copied from the template. Report extraction uses your own DeepSeek key.
+
+## 3. Manual deployment (alternative)
+
+If you prefer manual upload, expand **Manual deployment and model download** on the website:
 
 1. Download and unzip HOMEOS_HF_Space.zip.
-2. Open your Space's **Files → Add file / Upload files** page.
-3. Upload these eight files directly at the repository root, preserving the package README.md metadata, and commit:
+2. Create a **Gradio / Blank, ZeroGPU, Private** Space.
+3. Under **Files → Add file / Upload files**, upload these eight files at the repository root and commit:
 
 ~~~text
 README.md
@@ -50,9 +56,8 @@ requirements.txt
 packages.txt
 ~~~
 
-Do not upload only the ZIP or wrap the files inside an extra folder. **Do not upload the 3.36 GB model to the Space.**
-At startup the app automatically downloads the pinned public model, verifies archive/member hashes and loads it.
-The first download takes time. Check build/runtime logs if it fails.
+Keep the package README.md configuration. Do not upload only the ZIP or add an outer folder.
+The model still downloads automatically. The separate model ZIP link is only for an optional local copy.
 
 ## 4. Test real inference, then optionally enable report extraction
 
@@ -113,8 +118,8 @@ The app has no report database or file history; mapping and inference use memory
 access tokens stay in page memory. HF/Gradio and other providers may retain temporary requests or logs. Report extraction sends content to DeepSeek.
 This is not an end-to-end zero-retention guarantee. Prefer fictional data for evaluation.
 
-Real ZeroGPU inference, private-Space browser calls, quota attribution, queue/restart behavior and target domestic/overseas networks still need testing.
-One success does not imply unlimited quota or no sleep. Local Gradio contract tests use an SDK stub, not a real cloud build.
+The public template passed a real ZeroGPU synthetic inference test on 2026-12-08. This does not establish private-Space browser access, quota attribution, queue/restart behavior or availability on every domestic/overseas network.
+One successful run does not imply unlimited quota or no sleep.
 
 ## Website maintainers
 

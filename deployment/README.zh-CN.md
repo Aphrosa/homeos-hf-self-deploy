@@ -1,43 +1,46 @@
 # HOMEOS：在自己的 Hugging Face Space 中运行
 
-[HOMEOS 网页](https://aphrosa.github.io/homeos-hf-self-deploy/) · [下载 Space 程序包](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [下载模型包（3.36 GB）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [English](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.en.md)
+[HOMEOS 网页](https://aphrosa.github.io/homeos-hf-self-deploy/) · [部署到我的 Hugging Face](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true) · [下载 Space 程序包](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/HOMEOS_HF_Space.zip) · [下载模型包（3.36 GB）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true) · [English](https://aphrosa.github.io/homeos-hf-self-deploy/deployment/README.en.md)
 
 完成一次部署后，登录 HOMEOS 网页并连接自己的 Space 即可使用。
 
-**验证范围：** 模型上传和 SHA256、网页发布、网页 HF 登录及本地 CPU 对照测试已验证。真实 ZeroGPU 构建与推理、私有 Space 浏览器连接、调用者额度归属仍待具备资格的账号实测。模型下载成功不代表已验证云端推理。
+**验证范围：** 公开模板已在 ZeroGPU 完成构建，并使用真实 HOMEOS 模型和 45 项虚构指标通过推理测试。模型文件校验、网页发布及 HF 登录也已验证。部署后请测试自己的 Space；额度归属与各地网络访问需分别验证。
 
-## 1. 两个下载包分别做什么
+## 1. 从模板部署到自己的账号
 
-| 文件 | 用途 | 操作 |
-|---|---|---|
-| HOMEOS_HF_Space.zip | Space 运行程序 | 下载、解压，上传其中 8 个文件 |
-| homeos-runtime.zip，约 3.36 GB | 训练好的模型、配套运行文件和固定评分参数 | 程序会自动下载；手动下载仅用于保存本地副本 |
+点击 HOMEOS 网页上的 **部署到我的 Hugging Face**，或打开
+[HOMEOS 模板的复制页面](https://huggingface.co/spaces/hanyaning/homeos-template?duplicate=true)。
 
-两个下载入口位于网页同一区域。模型由 Hugging Face 托管，小型程序包和网页由 GitHub 托管。
-**默认部署不需要你创建模型仓库、手动上传模型或填写模型下载令牌。**
-模型仓库保存文件，你自己的 Space 负责计算，网页登录不会自动创建 Space。
-
-需要自己的 HF 账号，在创建 Space 时能够选择 ZeroGPU，并能连接 GitHub、HF 及模型下载服务。
-
-## 2. 创建计算 Space
-
-打开 [创建 Space](https://huggingface.co/new-space)：
+登录自己的 Hugging Face 账号，在 **Duplicate Space** 页面确认：
 
 | 项目 | 选择 |
 |---|---|
 | Owner | 自己的 HF 账号 |
-| Space name | homeos |
-| SDK / Template | Gradio / Blank |
-| Hardware | ZeroGPU |
+| Space name | homeos，或自己选择的名称 |
 | Visibility | Private |
+| Hardware | ZeroGPU |
+
+确认后点击 **Duplicate Space**。平台会复制运行程序并自动构建，**无需下载、解压或上传文件**。
+账号仍需具备 ZeroGPU 托管资格，复制模板不会改变账号资格。
 
 例如账号 sustech 创建的计算 Space 是 **sustech/homeos**，这就是网页的 Your Space ID。
 
-## 3. 上传程序并等待模型加载
+## 2. 等待模型自动下载与启动
+
+打开新空间的 **App**，等待构建和首次启动完成。程序自动从公开模型仓库下载固定版本的
+`homeos-runtime.zip`，校验文件后加载模型。首次下载约 3.36 GB，需要一些时间。
+可以在 **Logs** 查看构建和运行进度。
+
+**不用另建模型仓库、上传权重或配置模型下载令牌。** 模型仓库提供文件，你自己的 Space 负责计算。
+模板中的密钥不会随复制转移；报告解析使用你自己设置的 DeepSeek 密钥。
+
+## 3. 手动部署（备用方式）
+
+如果选择手动上传，可在网页展开 **手动部署与模型下载**：
 
 1. 下载并解压 HOMEOS_HF_Space.zip。
-2. 在自己的 Space 顶部点击 **Files → Add file / Upload files**。
-3. 将以下 8 个文件直接上传到根目录，保留部署包的 README.md 元数据，然后提交：
+2. 创建 **Gradio / Blank、ZeroGPU、Private** Space。
+3. 在 **Files → Add file / Upload files** 将下面的 8 个文件上传到根目录，然后提交：
 
 ~~~text
 README.md
@@ -50,9 +53,8 @@ requirements.txt
 packages.txt
 ~~~
 
-不要仅上传 ZIP，也不要在这些文件外再套一个文件夹。**不用上传 3.36 GB 的模型包。**
-程序启动时会自动下载公开模型的固定版本，校验 SHA256 和内部文件，随后加载。
-首次下载较大文件需要时间；错误详情查看 Space 的构建或运行日志。
+保留包内 README.md 的配置，不要只上传 ZIP 或多套一层文件夹。模型仍会自动下载。
+网页上的模型 ZIP 下载链接仅供需要本地副本时使用。
 
 ## 4. 先测试真实模型，再配置报告解析
 
@@ -113,8 +115,8 @@ SHA256：337978106a6dadf7608ae27d4283c3a9d73a7cb7f41d72377674683976adfe44
 访问令牌保存在页面内存。HF/Gradio 等服务商可能有请求暂存和运行日志；报告解析会发送内容给 DeepSeek。
 不能宣称全链路零留存，评估请优先使用虚构数据。
 
-真实 ZeroGPU、私有 Space 浏览器调用、额度归属、队列恢复及目标国内外网络仍需实测。
-一次成功不代表无限额度或永不休眠。本地 Gradio 接口测试使用 SDK 替身，不等于云端构建通过。
+公开模板已于 2026-12-08 通过真实 ZeroGPU 虚构数据推理测试。这项测试不等于验证了私有 Space 的浏览器访问、额度归属、队列恢复及所有国内外网络。
+一次成功不代表无限额度或永不休眠。
 
 ## 网站维护者
 
