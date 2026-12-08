@@ -5,7 +5,7 @@
 This repository provides the static interface and small Space application package.
 The large model is hosted on Hugging Face; computation runs in your own ZeroGPU Space.
 
-1. Follow the [English guide](deployment/README.en.md) or [中文指南](deployment/README.zh-CN.md).
+1. Download the [deployment guide (English + 中文)](deployment/HOMEOS_Deployment_Guide.zip). Extract both files and open README.md in English; its 中文指南 link opens the included Chinese guide. You can also read the [English guide](deployment/README.en.md) or [中文指南](deployment/README.zh-CN.md) online.
 2. Unzip the Space package and upload its eight files to your eligible ZeroGPU Space.
 3. The app automatically downloads the pinned public model; no model-download token or manual model upload is required.
 4. Sign in on the website and connect your personal Space.
@@ -15,7 +15,9 @@ Local tests have passed; true ZeroGPU execution, private-Space browser access an
 
 ## 中文
 
-[下载 Space 程序包](deployment/HOMEOS_HF_Space.zip) · [下载模型包（3.36 GB）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true)
+[下载 Space 程序包](deployment/HOMEOS_HF_Space.zip) · [下载部署指南（中英文）](deployment/HOMEOS_Deployment_Guide.zip) · [下载模型包（3.36 GB）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true)
+
+指南包同时包含中英文文件。解压后打开英文 README.md，点击其中的“中文指南”链接即可查看随包附带的中文版。
 
 解压小型程序包，将 8 个文件上传到你自己的 ZeroGPU Space。新版程序自动下载公开模型，不用另建模型仓库或填写下载令牌。
 模型 ZIP 链接用于保存本地副本。网页登录本身不会创建 Space 或授予 ZeroGPU 托管资格。
