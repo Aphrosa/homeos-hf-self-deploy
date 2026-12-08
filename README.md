@@ -35,61 +35,20 @@ Check the input mapping against the source. Missing and inapplicable fields rema
 
 Each Space runs one analysis at a time and allows 12 report requests per process per hour shared across visitors. Your own API key does not remove these capacity limits.
 
-## 4. Optional: deploy your own Space
+## 4. Model access
 
-Expand **Optional: deploy your own Space and download files** and select **Deploy to my Hugging Face**. In the duplication form, choose your own account, a Space name, **Private** visibility and **ZeroGPU** hardware, then select **Duplicate Space**. Your account must be eligible to host ZeroGPU.
+Model weights are held in a private repository and loaded by the shared HOMEOS service on the server. Website visitors receive analysis results, not the weight files or the server's model-download credential.
 
-Hugging Face copies the program and builds the app. Startup automatically downloads the pinned public model archive (approximately 3.36 GB), verifies it and loads the weights. No model-download token or manual weight upload is required. Use **Logs** to check progress.
+The public Space application code does not include the weights or grant access to them. Duplicating that code alone will not create a working copy of the private model. Independent deployment requires separate authorization from the model owner.
 
-For example, the account sustech creates a computing Space named **sustech/homeos**. This is the website's Your Space ID.
+## For service maintainers
 
-After startup, return to HOMEOS, sign in with the account owning the Space, enter its ID (for example **sustech/homeos**) and select **Connect model**. Enter your DeepSeek key in the website's dedicated field. The website accepts the preset trusted shared Space or a Space belonging to the signed-in personal account.
+The shared Space uses the `HOMEOS_RUNTIME_READ_TOKEN` Secret for model loading. Use a fine-grained token restricted to read access on `sustechomeos/homeos-runtime`. Never place it in a normal Variable, the website, source code or user requests. It is separate from visitor HF identity and from each visitor's DeepSeek API key.
 
-For manual deployment:
+The model checkpoint is unchanged. The service validates its pinned archive and member checksums before loading. No public weight-download endpoint is provided by the application.
 
-1. Download and unzip HOMEOS_HF_Space.zip from the website's deployment section.
-2. Create a **Gradio / Blank, ZeroGPU, Private** Space.
-3. Under **Files → Add file → Upload files**, upload all eight files at the repository root and commit:
+For an explicitly authorized independent deployment, an approved model source and server-side read credential are required. Do not distribute model access tokens to ordinary visitors.
 
-~~~text
-README.md
-app.py
-bootstrap.py
-runtime.py
-bridge.py
-prepare-report.mjs
-requirements.txt
-packages.txt
-~~~
+The site uses public HF OAuth metadata (CIMD) and PKCE. When moving the website, update `public/oauth-client.json` and `public/config.js`, then rebuild. Never put credentials in frontend files.
 
-Keep the package's README.md configuration. Upload the extracted files, not only the ZIP or an outer folder.
-
-In the Space App, **Run fictional model test** uses:
-
-~~~json
-{"mode":"fixture","fixture":"forty_five_measurements"}
-~~~
-
-Wait for `type: result` and confirm `result.model_output.execution.device` is `cuda`. The test computes 37 model spaces, of which 35 appear in the full website. Measurements and outputs do not describe a real person.
-
-## 5. Model files and configuration
-
-[Download homeos-runtime.zip (optional local copy)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true).
-
-~~~text
-Repository: sustechomeos/homeos-runtime
-Revision: 6ac5ee5b5c25e65929c2e53c1c3546bfca378cad
-Filename: homeos-runtime.zip
-Bytes: 3361751063
-SHA256: 337978106a6dadf7608ae27d4283c3a9d73a7cb7f41d72377674683976adfe44
-~~~
-
-For a different model repository, configure `HOMEOS_RUNTIME_REPO`, `HOMEOS_RUNTIME_REVISION` (full fixed commit) and `HOMEOS_RUNTIME_SHA256`. For private copies only, use a restricted read-only `HOMEOS_RUNTIME_READ_TOKEN` Secret. This download credential is separate from visitor identity and report-parsing credentials.
-
-## Website maintainers
-
-The site uses public HF OAuth metadata (CIMD) and PKCE. When moving the website, update `public/oauth-client.json` and `public/config.js`, then rebuild. Never put credentials in frontend files. Only configure a shared Space whose operator and code you trust.
-
-Rebuild under Node.js 22: in reviewer, run `pnpm install --frozen-lockfile`, `pnpm run typecheck`, `pnpm test` and `pnpm run build`. Python checks: `python -B -m unittest discover -s tests -p 'test_*.py'`.
-
-References: [Space API authentication and quota](https://huggingface.co/docs/hub/spaces-api-endpoints), [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu), [OAuth](https://huggingface.co/docs/hub/oauth).
+References: [Space API authentication and quota](https://huggingface.co/docs/hub/spaces-api-endpoints), [repository privacy](https://huggingface.co/docs/hub/repositories-settings#repository-visibility), [restricted tokens](https://huggingface.co/docs/hub/security-tokens).

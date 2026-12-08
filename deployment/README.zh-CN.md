@@ -35,61 +35,20 @@
 
 每个 Space 同时处理 1 个分析，每进程每小时允许 12 次报告请求，由访客共享。使用个人密钥不会取消这些容量限制。
 
-## 4. 可选：部署自己的 Space
+## 4. 模型访问
 
-展开 **可选：自行部署 Space 与下载文件**，点击 **部署到我的 Hugging Face**。在复制页面选择自己的账号、空间名称、**Private** 和 **ZeroGPU**，点击 **Duplicate Space**。账号需具备 ZeroGPU 托管资格。
+模型权重存放在私有仓库，由共享 HOMEOS 服务在服务器端加载。网页访客获得分析结果，不会获得权重文件或服务器的模型下载凭据。
 
-Hugging Face 自动复制程序并构建应用。启动时自动下载固定版本的公开模型包（约 3.36 GB）、校验并加载权重，不需要模型下载令牌或手动上传权重。可在 **Logs** 查看进度。
+公开的 Space 应用代码不包含模型权重，也不会授予权重访问权限。仅复制这些代码无法建立可运行的私有模型副本。独立部署需要模型所有者另行授权。
 
-例如账号 sustech 创建的计算 Space 是 **sustech/homeos**，这就是网页的 Your Space ID。
+## 服务维护者
 
-启动后回到 HOMEOS，用拥有该 Space 的账号登录，填写 Space ID，例如 **sustech/homeos**，再点 **连接模型**。在网页专用输入框填写自己的 DeepSeek 密钥。网页接受预设可信共享 Space 或当前登录个人账号名下的 Space。
+共享 Space 通过 `HOMEOS_RUNTIME_READ_TOKEN` 密文变量加载模型。应使用仅能读取 `sustechomeos/homeos-runtime` 的 Fine-grained Token。不要放入普通 Variable、网页、源代码或用户请求。它与访客 HF 身份、访客个人 DeepSeek API Key 分别管理。
 
-手动部署方式：
+模型检查点保持不变，服务加载前校验固定版本模型包及包内文件的哈希。应用不提供公开权重下载接口。
 
-1. 从网页部署选项中下载并解压 HOMEOS_HF_Space.zip。
-2. 创建 **Gradio / Blank、ZeroGPU、Private** Space。
-3. 在 **Files → Add file → Upload files** 上传以下 8 个文件到仓库根目录，再提交：
+只有经明确授权的独立部署，才应配置获准的模型来源和服务器端读取凭据。不要向普通访客分发模型访问令牌。
 
-~~~text
-README.md
-app.py
-bootstrap.py
-runtime.py
-bridge.py
-prepare-report.mjs
-requirements.txt
-packages.txt
-~~~
+网页使用公开 HF OAuth 元数据（CIMD）及 PKCE。更换网址时更新 `public/oauth-client.json` 和 `public/config.js` 后重新构建。不要把凭据放入前端文件。
 
-保留程序包 README.md 的配置。上传解压后的文件，不要只上传 ZIP，也不要套一层外层文件夹。
-
-Space 的 App 中，**Run fictional model test** 使用：
-
-~~~json
-{"mode":"fixture","fixture":"forty_five_measurements"}
-~~~
-
-等待出现 `type: result`，并核对 `result.model_output.execution.device` 为 `cuda`。该测试计算 37 个模型空间，其中 35 个在完整网页展示。测量值和输出不代表真实个人。
-
-## 5. 模型文件与配置
-
-[下载 homeos-runtime.zip（可选本地副本）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true)。
-
-~~~text
-Repository: sustechomeos/homeos-runtime
-Revision: 6ac5ee5b5c25e65929c2e53c1c3546bfca378cad
-Filename: homeos-runtime.zip
-Bytes: 3361751063
-SHA256: 337978106a6dadf7608ae27d4283c3a9d73a7cb7f41d72377674683976adfe44
-~~~
-
-只有改用其他模型仓库时，才配置 `HOMEOS_RUNTIME_REPO`、`HOMEOS_RUNTIME_REVISION`（完整固定提交）和 `HOMEOS_RUNTIME_SHA256`。仅私有模型副本需要只读 `HOMEOS_RUNTIME_READ_TOKEN` 密文变量。模型下载凭据与访客身份、报告解析密钥相互独立。
-
-## 网站维护者
-
-网页使用公开 HF OAuth 元数据（CIMD）及 PKCE。更换网址时更新 `public/oauth-client.json` 和 `public/config.js` 后重新构建。不要把凭据放入前端文件，仅配置你信任其运营者和代码的共享 Space。
-
-使用 Node.js 22，在 reviewer 中运行 `pnpm install --frozen-lockfile`、`pnpm run typecheck`、`pnpm test`、`pnpm run build`。Python 检查：`python -B -m unittest discover -s tests -p 'test_*.py'`。
-
-参考：[Space API 身份与额度](https://huggingface.co/docs/hub/spaces-api-endpoints)、[ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu)、[OAuth](https://huggingface.co/docs/hub/oauth)。
+参考：[Space API 身份与额度](https://huggingface.co/docs/hub/spaces-api-endpoints)、[仓库私有设置](https://huggingface.co/docs/hub/repositories-settings#repository-visibility)、[受限访问令牌](https://huggingface.co/docs/hub/security-tokens)。
