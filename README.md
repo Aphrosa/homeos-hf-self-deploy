@@ -1,21 +1,23 @@
 # HOMEOS personal Space interface
 
-[Open the website](https://aphrosa.github.io/homeos-hf-self-deploy/)
+[Open HOMEOS](https://aphrosa.github.io/homeos-hf-self-deploy/) · [Download Space package](deployment/HOMEOS_HF_Space.zip) · [Download model runtime (3.36 GB)](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true)
 
-This repository hosts the static HOMEOS interface and a small deployment package.
-The model runs in the visitor's own Hugging Face ZeroGPU Space; GitHub Pages does not run inference.
+This repository provides the static interface and small Space application package.
+The large model is hosted on Hugging Face; computation runs in your own ZeroGPU Space.
 
-1. Obtain authorized access to the HOMEOS runtime archive.
-2. Follow the [English deployment guide](deployment/README.en.md) or [中文部署指南](deployment/README.zh-CN.md).
-3. Deploy the [Space package](deployment/HOMEOS_HF_Space.zip) under an eligible HF account.
+1. Follow the [English guide](deployment/README.en.md) or [中文指南](deployment/README.zh-CN.md).
+2. Unzip the Space package and upload its eight files to your eligible ZeroGPU Space.
+3. The app automatically downloads the pinned public model; no model-download token or manual model upload is required.
 4. Sign in on the website and connect your personal Space.
 
-The package contains no trained weights or API keys. Model weights are distributed separately under project authorization.
-Local model tests have passed; real ZeroGPU execution, private Space access and quota attribution still require verification on an eligible account.
-
-Research demonstration only. Use fictional or de-identified inputs and read the data-handling information before submission.
+The model download link is for an optional local copy. The small Space ZIP does not contain the weights or API keys.
+Local tests have passed; true ZeroGPU execution, private-Space browser access and caller quota attribution still need cloud verification.
 
 ## 中文
 
-本仓库提供完整网页和小型 Space 部署包。每位使用者在自己的 Hugging Face Space 运行模型；登录网页本身不会自动获得 ZeroGPU 托管资格。
-模型仓库与网页已分别发布，权重保持私有。原有 HOMEOS 网站不受影响。
+[下载 Space 程序包](deployment/HOMEOS_HF_Space.zip) · [下载模型包（3.36 GB）](https://huggingface.co/sustechomeos/homeos-runtime/resolve/6ac5ee5b5c25e65929c2e53c1c3546bfca378cad/homeos-runtime.zip?download=true)
+
+解压小型程序包，将 8 个文件上传到你自己的 ZeroGPU Space。新版程序自动下载公开模型，不用另建模型仓库或填写下载令牌。
+模型 ZIP 链接用于保存本地副本。网页登录本身不会创建 Space 或授予 ZeroGPU 托管资格。
+
+Research demonstration only. Prefer fictional inputs and read the data-handling guide before submitting reports.
