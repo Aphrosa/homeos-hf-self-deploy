@@ -3,7 +3,8 @@
   "client_name": "稳康·HOMEOS",
   "client_uri": "https://aphrosa.github.io/homeos-hf-self-deploy/",
   "redirect_uris": [
-    "https://aphrosa.github.io/homeos-hf-self-deploy/index.html"
+    "https://aphrosa.github.io/homeos-hf-self-deploy/index.html",
+    "https://homeos.devs.li/index.html"
   ],
   "token_endpoint_auth_method": "none",
   "grant_types": [
