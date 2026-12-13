@@ -1,10 +1,10 @@
 {
-  "client_id": "https://homeos.devs.li/oauth-client.json",
+  "client_id": "https://homeosmedicine.com/oauth-client.json",
   "client_name": "稳康·HOMEOS",
-  "client_uri": "https://homeos.devs.li/",
+  "client_uri": "https://homeosmedicine.com/",
   "redirect_uris": [
     "https://aphrosa.github.io/homeos-hf-self-deploy/index.html",
-    "https://homeos.devs.li/index.html"
+    "https://homeosmedicine.com/index.html"
   ],
   "token_endpoint_auth_method": "none",
   "grant_types": [
