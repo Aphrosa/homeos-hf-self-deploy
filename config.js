@@ -1,1 +1,1 @@
-window.HOMEOS_HF_CONFIG={"oauthClientId": "https://homeos.devs.li/oauth-client.json", "spaceId": "hanyaning/homeos-template", "sharedSpaceId": "hanyaning/homeos-template", "sharedSpaceHost": "https://hanyaning-homeos-template.hf.space", "templateSpaceId": "hanyaning/homeos-template"};
+window.HOMEOS_HF_CONFIG={"oauthClientId": "https://homeosmedicine.com/oauth-client.json", "spaceId": "hanyaning/homeos-template", "sharedSpaceId": "hanyaning/homeos-template", "sharedSpaceHost": "https://hanyaning-homeos-template.hf.space", "templateSpaceId": "hanyaning/homeos-template"};
